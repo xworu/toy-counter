@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Toy Counter</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    >
+
+    <style>
+        body {
+          background-color: #FAF9F7;
+          color: #2f2f2f;
+        }
+      
+        .btn-tv-pink {
+          background-color: #D8A7B1;
+          border-color: #D8A7B1;
+          color: #2f2f2f;
+          font-weight: 500;
+        }
+      
+        .btn-tv-pink:hover {
+          background-color: #c996a1;
+          border-color: #c996a1;
+          color: #2f2f2f;
+        }
+      
+        .btn-tv-blue {
+          background-color: #9BB7C4;
+          border-color: #9BB7C4;
+          color: #1f2a30;
+          font-weight: 500;
+        }
+      
+        .btn-tv-blue:hover {
+          background-color: #89a6b4;
+          border-color: #89a6b4;
+          color: #1f2a30;
+        }
+      
+        .card {
+          border: none;
+          border-radius: 12px;
+        }
+      
+        .card-header {
+          background-color: transparent;
+          font-weight: 600;
+          border-bottom: 1px solid #e6e6e6;
+        }
+
+        .footer-text {
+            color: #8f8f8f;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;}
+      </style>
+      
+      
+      
+</head>
+<body class="bg-light">
+
+    <div class="container pt-1 pb-1">
+    
+      <h1 class="text-center mb-2">
+        🧸 Учёт игрушек в детском саду
+      </h1>
+    
+      <!-- Загрузка изображения -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <form action="/detect" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label class="form-label">Загрузите изображение:</label>
+              <input class="form-control" type="file" name="file" required>
+            </div>
+            <button class="btn btn-tv-pink w-100">
+              🔍 Запустить обработку
+            </button>
+          </form>
+        </div>
+      </div>
+    
+      {% if result_image %}
+      <!-- Результаты -->
+      <div class="row">
+    
+        <!-- Картинка -->
+        <div class="col-md-6">
+          <div class="card shadow-sm mb-1">
+            <div class="card-header">Результат детектирования</div>
+            <div class="card-body text-center">
+              <img src="{{ result_image }}" class="img-fluid rounded">
+            </div>
+          </div>
+        </div>
+    
+        <!-- Статистика -->
+        <div class="col-md-6">
+          <div class="card shadow-sm mb-4">
+            <div class="card-header">Статистика</div>
+            <div class="card-body">
+    
+              <h5>Всего игрушек: {{ total_objects }}</h5>
+    
+              <table class="table table-striped mt-3">
+                <thead>
+                  <tr>
+                    <th>Класс</th>
+                    <th>Количество</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for cls, cnt in counts.items() %}
+                  <tr>
+                    <td>{{ cls }}</td>
+                    <td>{{ cnt }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+    
+              <a href="/export/excel" class="btn btn-tv-blue w-100 mt-3">
+                📥 Скачать Excel
+              </a>
+    
+            </div>
+          </div>
+        </div>
+    
+      </div>
+      {% endif %}
+
+      <footer class="text-center mt-3 mb-2">
+        <small class="footer-text">
+          toy detection system · who really cares
+        </small>
+      </footer>
+    
+    </div>
+    
+    </body>
+    </html>
+    
